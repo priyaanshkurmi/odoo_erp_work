@@ -1,0 +1,40 @@
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Odoo logs
+*.log
+
+# Odoo sessions / temp
+*.pid
+
+# PostgreSQL data
+postgres/
+pgdata/
+*.dump
+
+# Docker volumes (if local)
+docker-data/
+
+# VS Code / IDE
+.vscode/
+.idea/
+
+# macOS files
+.DS_Store
+
+# Node / Frontend (if later added)
+node_modules/
+
+# Backup files
+*.bak
+*.tmp
+*~
+
+# Compiled assets
+*.zip
+*.tar
