@@ -1,0 +1,13 @@
+<odoo>
+	
+<record id="action_delivery_order" model="ir.actions.report">
+   <field name="name">Delivery Order</field>
+   <field name="model">stock.picking</field>
+   <field name="report_type">qweb-pdf</field>
+   <field name="report_name">delivery_order.report_fern</field>
+   <field name="report_file">delivery_order.delivery_order</field>
+   <field name="binding_type">report</field>
+   <field name="binding_model_id" ref="model_stock_picking"/>
+</record>
+
+</odoo>

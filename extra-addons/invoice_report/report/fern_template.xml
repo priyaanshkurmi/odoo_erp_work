@@ -1,0 +1,547 @@
+<odoo>
+    <template id="report_fern2">
+         <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="quotation_report.fern_external_layout">
+                    <div class="page">
+                        <style>
+                            /* * {
+                            -webkit-print-color-adjust: exact;
+                            } */
+
+                            #tb1{
+                            border:none;
+                            }
+                            #c2 {
+                            text-align: right;
+                            font-size: 0.6rem;
+                            }
+
+                            .f {
+                            font-size: 0.8rem;
+                            }
+
+                            #c3 {
+                            float: right;
+                            }
+
+                            hr {
+                            height: 2px;
+                            background-color: #000000;
+                            }
+
+                            table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 1rem;
+                            }
+
+                            th,
+                            td {
+                            border: 1px solid #000;
+                            padding: 0.5rem;
+                            text-align: left;
+                            }
+
+                            .st {
+                            text-align: right;
+                            }
+
+                            .mg {
+                            margin-right: 0%;
+                            padding-right: 0%;
+                            }
+
+                            .t2 tr {
+                            height: 15px;
+                            }
+
+                            #wrapper_1 {
+                            /* float: left; */
+                            width: 60%;
+                            }
+
+                            #wrapper_2 {
+                            float: right;
+                            width: 40%;
+                            margin-top:-100px;
+                            }
+
+
+                            #vertical-line {
+                            border-left: 1px solid #000;
+                            height: 100%;
+                            margin: 0 30rem;
+                            }
+
+                            li {
+                            font-size: 0.6rem;
+                            }
+
+                            .u {
+                            width: 100%;
+                            font-size: 1.5rem;
+                            /* text-align: center; */
+                            border-bottom: 1px solid #000;
+                            line-height: 0.1em;
+                            margin: 10px 0 20px;
+                            }
+
+                            .u span {
+                            background: #fff;
+                            margin-left: 3rem;
+                            padding: 0 20px 0 20px;
+                            }
+
+                        </style>
+
+                        <div class="main" style="float: right;">
+                            <t t-set="sale_order" t-value="o.get_sale_order_data()"/>
+                            <div class="para1" style="margin-top:-4.9%;">
+                              
+                            </div>
+                            <t t-if=" o.company_id.is_logo_right_side">
+                            <div class="f" style="width: 19rem;float:right;margin-left:10rem;margin-top:3rem">
+                                <br/>
+                                
+                                <div>
+                                <div style="float:left;padding-top:0.2rem">Event Name:</div>
+                                <div style="text-align:right;">
+                                    <t t-if="sale_order.transaction_saved_under">
+                                        <span t-field="sale_order.transaction_saved_under.name"/>
+                                    </t>
+                                </div>
+                                </div>
+                                
+                                <div>
+                                <div style="float: left;padding-top:0.2rem">Venue:</div>
+                                <div style="text-align:right;">
+                                    <span t-field="sale_order.partner_shipping_id.street"/>
+                                </div>
+                                </div>
+                                
+                                <div>
+                                <div style="float: left;padding-top:0.2rem">Event Date:</div>
+                                <div style="text-align:right;">
+                                    <span t-field="sale_order.event_date"/>
+                                </div>
+                                </div>
+                                
+                                <div>
+                                <div style="float: left;padding-top:0.2rem">LPO Number:
+                                </div>
+                                <div style="text-align:right;">
+                                    <span t-field="sale_order.po_number"/>
+                                </div>
+                                </div>
+                                
+                                <div>
+                                <div style="float: left;padding-top:0.2rem">LPO Date:</div>
+                                <div style="text-align:right;">
+                                    <span t-field="sale_order.po_date"/>
+                                </div>
+                                </div>
+                                
+                                <br/>
+                                <br/>
+                              
+                            </div>
+                            </t>
+                            
+                             <t t-if="not o.company_id.is_logo_right_side">
+                            <div class="f" style="width: 19rem;float:right;margin-left:10rem;margin-top:4.5rem">
+                                <br/>
+                                
+                                 <div>
+                                <div style="float:left;padding-top:0.2rem">Event Name:</div>
+                                <div style="text-align:right;">
+                                    <t t-if="sale_order.transaction_saved_under">
+                                        <span t-field="sale_order.transaction_saved_under.name"/>
+                                    </t>
+                                </div>
+                                </div>
+                                
+                                <div>
+                                <div style="float: left;padding-top:0.2rem">Venue:</div>
+                                <div style="text-align:right;">
+                                    <span t-field="sale_order.partner_shipping_id.street"/>
+                                </div>
+                                </div>
+                                
+                                <div>
+                                <div style="float: left;padding-top:0.2rem">Event Date:</div>
+                                <div style="text-align:right;">
+                                    <span t-field="sale_order.event_date"/>
+                                </div>
+                                </div>
+                                
+                                <div>
+                                <div style="float: left;padding-top:0.2rem">LPO Number:
+                                </div>
+                                <div style="text-align:right;">
+                                    <span t-field="sale_order.po_number"/>
+                                </div>
+                                </div>
+                                
+                                <div>
+                                <div style="float: left;padding-top:0.2rem">LPO Date:</div>
+                                <div style="text-align:right;">
+                                    <span t-field="sale_order.po_date"/>
+                                </div>
+                                </div>
+                                
+                                
+                                <br/>
+                                <br/>
+                               
+                            </div>
+                            </t>
+                        </div>
+
+                        <section>
+                            <div id="container" style="padding-top: 2rem;padding-bottom: 0%;display:inline;">
+                                <t t-if="o.company_id.is_logo_right_side">
+<!--                                <div class="f" style="float:left;margin-top:5%">-->
+<!--                                    <address> Bill To:<br/>-->
+                                        <div class="f" style="float:left;margin-top:5%">
+                    <div style="width:19rem;float:left;margin-bottom:30px;"> Bill To: <br/>
+                            <span style="font-size: 0.8rem;">
+                                            <b>
+                                                <span t-field="o.partner_id.name"/>
+                                            </b>
+                                        </span> <br/>
+                            <span t-field="o.partner_id.street"/><br/>
+                            <span t-field="o.partner_id.state_id"/>
+                        <span t-field="o.partner_id.country_id"/>  <br/> Phone: <span t-field="o.partner_id.phone"/> <br/> Email: <span t-field="o.partner_id.email"/> <br/>
+                            <b>VAT # :</b>  <span t-field="o.partner_id.vat"/> <br/>
+<!--                                    </address>-->
+                                        </div>
+                                    <br/>
+                                   
+                                </div>
+                                </t>
+                                
+                                  <t t-if="not o.company_id.is_logo_right_side">
+                                <div class="f" style="float:left;margin-top:7.5%">
+                                    <address> Bill To:<br/>
+                            <span style="font-size: 0.8rem;">
+                                            <b>
+                                                <span t-field="o.partner_id.name"/>
+                                            </b>
+                                        </span> <br/>
+                            <span t-field="o.partner_id.street"/><br/>
+                            <span t-field="o.partner_id.state_id"/>
+                        <span t-field="o.partner_id.country_id"/>  <br/> Phone: <span t-field="o.partner_id.phone"/> <br/> Email: <span t-field="o.partner_id.email"/> <br/>
+                            <b>VAT # :</b>  <span t-field="o.partner_id.vat"/> <br/>
+                                    </address>
+                                    <br/>
+                                   
+                                </div>
+                                </t>
+                            </div>
+                            
+                            	<table style="font-size:0.8rem;position:relative;top:-20px;border:0;border-color:white">
+				    <tr>
+				        <td style="float:left;height:57px;border-color:white">
+				    <p style="padding-bottom:0px;margin-bottom:0px;margin-left:-0.5rem">Ordered By: <span t-field="o.partner_id.name"/></p>
+                      <p style="padding-top:0px;margin-top:0px;margin-left:-0.5rem">Contact Number: <span t-field="o.partner_id.mobile"/></p>
+                      
+				        </td>
+				        
+				          <td style="float:right;height:58px;border-color:white">
+				    <p style="padding-bottom:0px;margin-bottom:0px;">Category: Rental</p>
+                      <p style="padding-top:0px;margin-top:0px;">Currency: <span t-field="sale_order.currency_id.name"/></p>
+                      
+				        </td>
+				    </tr>
+				</table>
+
+                            <table style="margin: 0%;margin-top:-2%">
+                                <thead>
+                                    <tr style="font-size:0.8rem">
+                                        <th class="di hh">
+                                            <b>S #</b>
+                                        </th>
+                                        <th class="di" style="width: 25%">Description</th>
+                                        <th class="di" style="text-align: center;">Quantity</th>
+                                        <th class="st di" style="text-align: center; ">Unit Price</th>
+                                        <th class="st di" style="text-align: center;">Discount %</th>
+                                        <th class="st di" style="text-align: center;">Taxable Amount</th>
+                                        <th class="st di" style="text-align: center;">Tax %</th>
+                                        <th class="st di" style="text-align: center;">VAT Amount</th>
+                                        <th class="st di mg" style="text-align: center;">Total
+                                            Amount</th>
+                                    </tr>
+                                </thead>
+                                <t t-set="sum_row1" t-value="0"/>
+                                <t t-set="sum_row3" t-value="0"/>
+
+
+                                <tbody class="pp" style="font-size:0.7rem">
+                                    <tr t-foreach="o.invoice_line_ids" t-as="line">
+                                         <t t-if="line.display_type == 'product'">
+                                        <t t-set="dis" t-value="line.price_unit*line.discount"/>
+                                        <t t-set="dis1" t-value="dis/100"/>
+                                        <t t-set="price" t-value="line.price_unit-dis1"/>
+
+                                        <t t-set="sum_row1" t-value="line.price_unit*line.quantity"/>
+                                        <t t-set="sum_row2" t-value="o.amount_tax+sum_row1"/>
+                                        <t t-set="sum_row3" t-value="sum_row3+sum_row2"/>
+                                        <t t-if="not line.product_id.id in [ o.company_id.sale_discount_product_id.id,sale_order.carrier_id.product_id.id] ">
+                                            <td>
+                                                <span t-esc="line_index + 1"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="line.product_id"/>
+                                            </td>
+                                            <td style="text-align:center;">
+                                                <span t-field="line.quantity"/>
+                                            </td>
+                                            <td class="st" style="text-align: center;">
+                                                <t t-if=" not line.discount == 0.00">
+                                                    <s>
+                                                        <span t-field="line.price_unit" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                    </s>
+                                                    <br/>
+                                                    <span t-esc="price" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span t-field="line.price_unit" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                </t>
+                                            </td>
+                                            <td class="st" style="text-align: center;">
+                                                <span t-field="line.discount"/>
+                                            </td>
+                                            <td class="st mg" style="text-align: center;">
+                                                <span t-field="line.price_subtotal" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                            </td>
+                                            <td class="st" style="text-align: center;">
+                                                <span t-field="line.tax_ids"/>
+                                            </td>
+                                            <td class="st" style="text-align: center;">
+                                                <span t-field="line.prorated_tax" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                            </td>
+                                            <td class="st" style="text-align: center;">
+                                                <span t-field="line.price_total" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                            </td>
+
+                                        </t>
+                                    </t>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                            
+                             <!-- Watermark logic -->
+                            <t t-if="o.state == 'cancel'">
+                                <div style="position: absolute; right: 30%; float: 10%; z-index: 1000; font-size: 4rem; color:rgb(255, 0, 0); opacity: 0.2; transform: translate(-50%, 0) rotate(45deg); font-weight: bold; pointer-events: none;">
+                                    Cancelled
+                                </div>
+                            </t>
+                            <t t-elif="o.amount_residual == 0">
+                                <div style="position: absolute; right: 30%; float: 10%; z-index: 1000; font-size: 3.5rem; color: rgb(102, 255, 0); opacity: 0.4; transform: translate(-50%, 0) rotate(45deg); font-weight: bold; pointer-events: none;">
+                                    Paid
+                                </div>
+                            </t>
+
+                            <table style="margin: 0%;" class="t2">
+                                <tbody class="pp" style="font-size:0.7rem">
+                                    <t t-foreach="o.invoice_line_ids" t-as="line1">
+                                        <!-- Check if the line is a delivery line -->
+                                        <t t-if="line1.product_id.id == sale_order.carrier_id.product_id.id and line1.display_type == 'product'">
+                                       
+                                         <tr>
+                                                <td class="st" style="width: 87%; padding: 0% 0.2rem 0% 0%; margin: 0%;">
+                                                    <b>Delivery Fee</b>
+                                                </td>
+                                                <td class="st" style="width: 13%; padding: 0.3%; margin: 0%;">
+                                                    <t t-out="line1.price_subtotal" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    
+                                    <tr>
+                                        <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%;border-top: 0px solid rgb(0, 0, 0);">
+                                            <b>Subtotal</b>
+                                        </td>
+                                        <td class="st" style="width: 13%;padding: 0%;margin: 0%;border-top: 0px solid rgb(0, 0, 0);">
+                                            <!--<span
+                                            t-field="o.amount_total"/>-->
+                                            <t-esc t-out="o.amount_untaxed + abs(o.discount_total)" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                   
+                                   
+                                    <tr>
+                                        <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%;">
+                                            <b>Total Tax</b>
+                                        </td>
+                                        <td class="st" style="width: 13%;padding: 0%;margin: 0%;">
+                                            <span t-field="o.amount_tax"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%">
+                                            <b>Discount</b>
+                                        </td>
+                                        <td class="st" style="width: 13%;padding: 0%;margin: 0%">
+                                            <span t-field="o.discount_total"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%;">
+                                            <b>TOTAL</b>
+                                        </td>
+                                        <td class="st" style="width: 13%;padding: 0%;margin: 0%;">
+                                            <!--<span
+                                            t-field="o.amount_total"/>-->
+                                            <span t-field="o.amount_total" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%">
+                                            <b>Advanced Paid</b>
+                                        </td>
+                                        <td class="st" style="width: 13%;padding: 0%;margin: 0%">
+                                            <span t-field="sale_order.total_deposit_security_amount" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%">
+                                            <b>Balance Due</b>
+                                        </td>
+                                        <td class="st" style="width: 13%;padding: 0%;margin: 0%">
+                                            <span t-field="o.amount_total" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+
+                        <section>
+                            <div id="container">
+                                  
+                                <div id="wrapper_1" style="font-size: 0.6rem;float:left;font-size:0.6rem">
+                                    <br/>
+                                    <p><b>Total Amount (in words): </b> <span t-out="o.currency_id.amount_to_text(o.amount_total)"/></p>
+                                    <p style="margin-bottom:0%">
+                                        <b>Bank Details</b>
+                                    </p>
+                                     <div style="float: left;width: 70%;">
+                                            <div style="float: left;width:30%">Bank Name:</div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.bank_name"></div>
+                                            <br/>
+                                            <div style="float: left;width:30%">Account Name:
+                                            </div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.account_name"></div>
+    
+                                            <br/>
+    
+                                            <div style="float: left;width:30%">Account Number:
+                                            </div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.account_number"></div>
+    
+                                            <br/>
+    
+                                            <div style="float: left;width:30%">Currency:
+                                            </div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.currency"></div>
+    
+                                            <br/>
+    
+                                            <div style="float: left;width:30%">Swift Code:
+                                            </div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.swift_code"></div>
+    
+                                            <br/>
+    
+                                            <div style="float: left;width:30%">IBAN Number:
+                                            </div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.iban_number">
+                                            </div>
+                                            <br/>
+                                        </div>
+                                  
+                                   
+                                </div>
+                                
+                                <div id="vertical-line" style="height:9rem;margin-top: 1.5rem;"> </div>
+                                <div id="wrapper_2" style="font-size: 0.6rem;">
+                                    <table style="border:1px solid white">
+                                        <tr>
+                                            <td style="border: none;text-align: center;">
+                                                <b> VAT%</b>
+                                            </td>
+                                            <td style="border: none;text-align: center;">
+                                                <b> Assessable Value</b>
+                                            </td>
+                                            <td style="border: none;text-align: center;">
+                                                <b> VAT Amount</b>
+                                            </td>
+                                        </tr>
+                                        <tr t-foreach="o.invoice_line_ids" t-as="line">
+                                            <t t-if="line_index == 0">
+                                                <td style="border: none;text-align: center;">
+                                                    <span t-field="line.tax_ids"/>
+                                                </td>
+                                                <td style="border: none;text-align: center;">
+                                                    <span t-field="o.amount_untaxed" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                </td>
+                                                <td style="border: none;text-align: center;">
+                                                    <span t-field="o.amount_tax"/>
+                                                </td>
+                                            </t>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </section>
+ <div class="h1">
+
+                            <div class="ap" style="margin-top: 5%;padding: 0%;font-size:0.7rem">
+                                <li style="list-style:none;font-weight:bold"> Terms and Conditions:</li>
+                                <li>Bank or any transfer/payment charges on client's account</li>
+                                <li>All Credit/Debit Card transactions are subject to a 3.25%
+                                    processing fee.</li>
+                                <li>All overdue invoices attract an charge of 3.00% per month.</li>
+                                 <t t-if="o.company_id.is_logo_right_side">
+                                <li>Mail communication to accounts@furnisure.me
+                                   </li>
+                                   </t>
+                                 
+                                 <t t-if="o.company_id.is_tendril">
+                                <li>Mail communication to accounts@tendril.ae
+                                   </li>
+                                   </t>
+                                   
+                                     <t t-if="not o.company_id.is_logo_right_side and not o.company_id.is_tendril">
+                                <li>Mail communication to accounts@fern.ae
+                                   </li>
+                                   </t>
+                                   
+                                <li>Detailed Terms and conditions available on our website are
+                                    applicable.</li>
+                                <li>Payment Terms: 100% in advance upon confirmation</li>
+                                <li>Computer generated invoice needs no signature</li>
+                            </div>
+
+                            <br/>
+                        </div>
+
+                        <div>
+                             <t t-if="o.company_id.is_logo_right_side">
+                            <img t-att-src="'/quotation_report/static/src/img/seal.jpeg'" style="height:150px;width:200px;margin-left: 32rem;margin-top:-12rem;"/>
+                            </t>
+                            
+                             <t t-if="not o.company_id.is_logo_right_side and not o.company_id.is_tendril">
+                                 <img t-att-src="'/quotation_report/static/src/img/seal1.jpg'" style="height:150px;width:200px;margin-left: 32rem;margin-top:-12rem;"/>
+                                 </t>
+                        </div>
+                    </div>
+                </t>
+
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,139 @@
+<odoo>
+  <data>
+
+    <record id="view_sale_order_form_inherit" model="ir.ui.view">
+        <field name="name">Sale Form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">  
+            <header>
+                <button name="send_quotation_whatsapp" type="object" string="Send By Whatsapp" class="oe_highlight"/>
+            </header>  
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="media_id" invisible="1"/>
+                <field name="reply_data" invisible="0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_move_form_inherit" model="ir.ui.view">
+        <field name="name">Account Move</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">  
+            <header>
+                <button name="send_quotation_whatsapp" type="object" string="Send By Whatsapp" class="oe_highlight"/>
+            </header>  
+            <xpath expr="//field[@name='invoice_date']" position="after">
+                <field name="media_id" invisible="1"/>
+                <field name="reply_data" invisible="0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_purchase_order_form_inherit" model="ir.ui.view">
+        <field name="name">Purchase Form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <header>
+                <button name="send_quotation_whatsapp" type="object" string="Send By Whatsapp" class="oe_highlight"/>
+            </header>  
+            <xpath expr="//field[@name='date_order']" position="after">
+                <field name="media_id" invisible="1"/>
+                <field name="reply_data" invisible="0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_company_form" model="ir.ui.view">
+        <field name="name">res.company.form</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='general_info']" position="after">
+                <page name="whatsapp_integration" string="Whatsapp Setting ">
+                    <group>
+                        <field name='whatsapp_meta_url'/>
+                        <field name='whatsapp_meta_phone_number_id'/>
+                        <field name='app_id'/>
+                    </group>
+                    <group>
+                        <field name='whatsapp_meta_token' password="True"/>
+                        <field name='whatsapp_business_acccountid'/>
+                        <field name='app_secret'/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="whatsapp_integration_form_view">
+      <field name="name">Whatsapp</field>
+      <field name="model">whatsapp.integration</field>
+      <field name="arch" type="xml">
+        <form>
+            <header>
+                <button type="object" string="Send" name="send_whatsapp_message" class="oe_highlight"/>
+                <field name="state" widget="statusbar"/>
+
+            </header>
+            <group>
+                <group>
+                    <field name="message"/>
+                    <field name="company_id"/>
+                    <field name="media_id" invisible="1"/>
+                    <field name="file" filename="file_name"/>
+                </group>
+                <group>
+                    <field name="number"/>
+                    <field name="file_name" invisible="1"/>
+                    <field name="reply_data" invisible="0"/> 
+                </group>
+            </group>
+          
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="whatsapp_integration_list">
+      <field name="name">Whatsapp</field>
+      <field name="model">whatsapp.integration</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="number"/>
+          <field name="file"/>
+        </tree>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="whatsapp_integration_action_window">
+      <field name="name">Whatsapp</field>
+      <field name="res_model">whatsapp.integration</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="Whatsapp" id="whatsapp_integration"
+              action="whatsapp_integration_action_window" active="False"/>
+
+    <!-- Stock Picking Form View Inherit -->
+    <record id="view_stock_picking_form_inherit_whatsapp" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.whatsapp</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <header>
+                <button name="send_picking_whatsapp" 
+                        string="Send By WhatsApp" 
+                        type="object" 
+                        class="oe_highlight"/>
+            </header>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="media_id" invisible="1"/>
+                <field name="reply_data" invisible="0"/>
+            </xpath>
+        </field>
+    </record>
+
+  </data>
+</odoo>

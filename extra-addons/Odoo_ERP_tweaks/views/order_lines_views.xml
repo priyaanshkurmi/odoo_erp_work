@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_order_form_scrollable" model="ir.ui.view">
+            <field name="name">sale.order.form.scrollable</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='order_line']" position="attributes">
+                    <attribute name="class">scrollable_order_lines</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree//field[@name='product_id']" position="before">
+                    <field name="product_image_small" widget="image" class="oe_avatar" string="image"/>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

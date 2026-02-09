@@ -1,0 +1,528 @@
+<odoo>
+
+  <template id="report_fern">
+      <t t-foreach="docs" t-as="o">
+      <t t-call="web.html_container">
+        <t t-call="quotation_report.fern_external_layout">
+          <div class="page">
+            <style>
+              /* * {
+              -webkit-print-color-adjust: exact;
+              } */
+              #container {
+              display: flex;
+              justify-content: space-between;
+              }
+
+              #c2 {
+              text-align: right;
+              font-size: 0.6rem;
+              }
+
+              .f {
+              font-size: 0.8rem;
+              }
+
+              #c3 {
+              float: right;
+              }
+
+              hr {
+              height: 2px;
+              background-color: #000000;
+              }
+
+              table {
+              width: 100%;
+              border-collapse: collapse;
+              margin-top: 1rem;
+              }
+
+              th,
+              td {
+              border: 1px solid #000;
+              padding: 0.5rem;
+              text-align: left;
+              }
+
+              .st {
+              text-align: right;
+              }
+
+              /* .mg {
+              margin-right: 0%;
+              padding-right: 0%;
+              } */
+
+              .t2 tr {
+              height: 15px;
+              }
+
+              #wrapper_1 {
+              /* float: left; */
+              width: 60%;
+              }
+
+              #wrapper_2 {
+              float: right;
+              width: 40%;
+              margin-top: -100px;
+              }
+
+              #vertical-line {
+              border-left: 1px solid #000;
+              height: 100%;
+              margin: 0 30rem;
+              }
+
+              li {
+              font-size: 0.6rem;
+              padding: 0%;
+              }
+              .di {
+              font-size: 0.4rem;
+              }
+              .hh {
+              font-size: 0.5rem;
+              padding: 0%;
+              margin: 0%;
+              padding-left: 0.2rem;
+              }
+
+              .pri {
+              font-size: 7pt;
+              }
+
+              .pp {
+              font-size: 6pt;
+              }
+
+              .di {
+              font-size: 5pt;
+              }
+
+              .hh {
+              font-size: 7pt;
+              }
+              /* .mk{
+              font-size: 3pt;
+              } */
+
+              .u {
+              width: 100%;
+              font-size: 1.5rem;
+              /* text-align: center; */
+              border-bottom: 1px solid #000;
+              line-height: 0.1em;
+              margin: 10px 0 20px;
+              }
+
+              .u span {
+              background: #fff;
+              margin-left: 3rem;
+              padding: 0 20px 0 20px;
+              }
+
+              ul {
+              font-size: 12px;
+              margin: 3% 0% 0% 0%;
+              margin-left: -20px;
+              width: 80%;
+              }
+
+              ul li {
+              display: list-item;
+              line-height: 120%;
+              font-size: 12px;
+              }
+
+              .di{
+              font-size: 0.4rem
+              }
+
+              table,th{
+              text-align:center;
+              }
+
+            </style>
+            <div class="main" style="float: right;margin-top: -2.6%">
+
+              <div class="para1">
+                <!-- <table style="width:60%;float:right;border:none;border-collapse:
+                collapse;border-color:white;" id="tb1">
+								
+								<tr>
+									<td style="font-size:11px;margin:0px;padding:0px;margin-right:60px;border:none;line-height:
+                1.5;">Doc
+                                            #:</td>
+									<td style="font-size:11px;text-align:right;border:none;line-height:0;margin:0px;padding:1.5px">
+										<span t-field="o.name"/>
+									</td>
+								</tr>
+								<tr>
+									<td style="font-size:11px;margin:0px;padding:0px;border:none;line-height:1.5">
+                                            KAM:</td>
+									<td style="font-size:11px;text-align:right;border:none;margin:0px;padding:0px;line-height:1.5">
+										<span t-field="o.user_id.name"/>
+									</td>
+								</tr>
+							</table> -->
+                <!--<p
+                                style="display:inline;font-size:11px;margin-right:100px">Doc #:</p><p
+                style="display:inline;font-size:11px">DM23R-101785</p>-->
+              </div>
+              <div class="f" style="width: 19rem;float:right;margin-left:10rem;margin-top:3rem">
+                <br/>
+                
+                <div>
+                <div style="float:left;padding-top:0.2rem">Event Name:</div>
+                <div style="text-align:right;">
+                  <span t-field="o.sale_id.transaction_saved_under.name"/>
+                </div>
+                </div>
+                
+                <div>
+                <div style="float: left;padding-top:0.2rem">Venue:</div>
+                <div style="text-align:right;">
+                  <span t-field="o.sale_id.partner_shipping_id.street"/>
+                </div>
+                </div>
+                
+                <div>
+                <div style="float: left;padding-top:0.2rem">Delivery Date and Time:
+                </div>
+                <div style="text-align:right;">
+                  <span t-field="o.sale_id.start_time"/>
+                </div>
+                </div>
+                
+                <div>
+                <div style="float: left;padding-top:0.2rem">Event Date:</div>
+                <div style="text-align:right;">
+                  <span t-field="o.sale_id.event_date"/>
+                  </div>
+                </div>
+                
+                <div>
+                <div style="float: left;padding-top:0.2rem">Dismantle Date and Time:
+                </div>
+                <div style="text-align:right;">
+                  <span t-field="o.sale_id.end_time"/>
+                </div>
+                </div>
+                
+                <div>
+                <div style="float: left;padding-top:0.2rem">Enquiry Reference:</div>
+                <div style="text-align:right;">
+                  <span t-field="o.sale_id.source_id.name"/>
+                </div>
+                 <div style="float: left;">Source Document Number:
+                </div>
+                <div style="text-align:right;">
+                  <span t-field="o.sale_id.name"/>
+                </div>
+                </div>
+                
+                <br/>
+                <br/>
+                <!--<div style="float: right;width: 6rem;margin-top:15%">-->
+                <!--  <div style="float: left;">Category:</div>-->
+                <!--  <div style="float: right;">Rental</div>-->
+                <!--  <br/>-->
+                <!--  <div style="float: left;">Currency: <span t-field="o.sale_id.currency_id.name"/>-->
+                <!--  </div>-->
+
+                <!--  <br/>-->
+                <!--</div>-->
+              </div>
+            </div>
+
+            <section>
+              <div id="container" style="padding-top: 10px;padding-bottom:0%;display:inline">
+                <br/>
+                <br/>
+
+                <!-- <div style="text-align:center;">
+                    <p><strong>Scan to Validate:</strong></p>
+                    <div t-field="o.barcode_value"
+                        t-options="{'widget': 'barcode', 'type': 'Code128', 'width': 250, 'height': 80}"/>
+                </div> -->
+
+                <div class="f" style="float:left;">
+                  <div style="width:19rem;float:left;margin-top:1rem;margin-bottom:30px;"> Bill To: <br/>
+<!--                  <address> Bill To: <br/>-->
+									<span style="font-size: 0.8rem;">
+                      <b>
+                        <span t-field="o.sale_id.partner_id.name"/>
+                      </b>
+                    </span>
+									<br/>
+									<span t-field="o.sale_id.partner_id.street"/>
+									<br/>
+                  <t t-if="o.sale_id.partner_id.street2 != '' ">
+                                        <span t-field="o.sale_id.partner_id.street2"/>
+                                        </t>
+                                        <t t-else=""/>
+									<span t-field="o.sale_id.partner_id.state_id"/>
+									<span t-field="o.sale_id.partner_id.country_id"/>
+                  <br/>
+
+                      <t t-if='o.sale_id.partner_id.zip'>
+                                         <span t-field="o.sale_id.partner_id.zip"/><br/>
+                                         </t>
+                                         <t t-else="">
+                                         </t>
+<!--								  Phone: <span t-field="o.sale_id.partner_id.phone"/>-->
+                    Mobile: <span t-field="o.sale_id.partner_id.mobile"/>
+									<br/> Email: <span t-field="o.sale_id.partner_id.email"/>
+									<br/>
+									<b>VAT # :</b>
+									<span t-field="o.sale_id.partner_id.vat"/>
+									<br/>
+<!--                  </address>-->
+                </div>
+                  <br/>
+                  <!--<div style="float: left;width: 15rem;">-->
+                  <!--  <div style="float: left;">-->
+                  <!--    <p style="padding-bottom:0px;margin-bottom:0px">Ordered By: <span t-field="o.sale_id.contact_person.name"/></p>-->
+                  <!--    <p style="padding-top:0px;margin-top:0px">Contact Number: <span t-field="o.sale_id.contact_person.phone"/></p>-->
+
+                  <!--  </div>-->
+                  <!--</div>-->
+                  <br/>
+                </div>
+              </div>
+              
+              	<table style="font-size:0.8rem;position:relative;top:-30px;border:0;border-color:white">
+				    <tr>
+				        <td style="float:left;height:57px;border-color:white">
+				    <p style="padding-bottom:0px;margin-bottom:0px;margin-left:-0.5rem">Ordered By: <span t-field="o.sale_id.contact_person.name"/></p>
+                      <p style="padding-top:0px;margin-top:0px;margin-left:-0.5rem">Contact Number: <span t-field="o.sale_id.contact_person.mobile"/></p>
+                      
+				        </td>
+				        
+				          <td style="float:right;height:58px;border-color:white">
+				    <p style="padding-bottom:0px;margin-bottom:0px;">Category: Rental</p>
+                      <p style="padding-top:0px;margin-top:0px;">Currency: <span t-field="o.sale_id.currency_id.name"/></p>
+                      
+				        </td>
+				    </tr>
+				</table>
+
+              <table class="table1" style="font-size: 0.6rem;  width:100%;border-right:1px solid red;margin-top:-3%">
+                <tr>
+                  <th class="th1">S#</th>
+
+                  <th style="width:10%">Product Image</th>
+
+                  <th>Product Description</th>
+
+                  <th>Quantity</th>
+
+                  <th colspan="2" style="text-align: center"> Itemwise Acknowledgement<br/> Doc: <span t-field="o.name"/>
+                  </th>
+                </tr>
+
+                <t t-set="sum_row1" t-value="0"/>
+                <t t-set="counter" t-value="0"/>
+                <t t-foreach="o.get_report_moves()" t-as="line">
+                  <t t-set="counter" t-value="counter + 1"/>
+                </t>
+                <t t-if="counter&gt;1">
+                  <t t-set="counter1" t-value="int(counter/2)"/>
+                </t>
+                <t t-else="">
+                  <t t-set="counter1" t-value="counter"/>
+                </t>
+
+                <t t-foreach="o.get_report_moves()" t-as="line">
+                    <t t-if="line.product_id">
+                    
+                        <tr>
+                            <t t-set="sum_row1" t-value="sum_row1+line.product_uom_qty"/>
+                            <td style="height: 100px">
+                                <t t-set="count" t-value="line_index+1"/>
+                                <span t-esc="line_index + 1"/>
+                            </td>
+
+                            <td class="cell5">
+                                <img t-attf-src="data:image/*;base64,{{line.product_id.image_128}}" style="width: 65px; height: 65px; text-align: center"/>
+                            </td>
+
+                            <td class="cell6" style="width: 30%">
+                                <span t-field="line.product_id.default_code"/>
+                                <p>
+                                  <span t-field="line.product_id.name"/>
+                                </p>
+                                <p style="margin-top: -6%">
+                                  <t t-out="line.product_id.description_sale"/>
+                                </p>
+                            </td>
+
+                            <td style="text-align:center">
+                                <t t-set="qty" t-value="line.product_uom_qty"/>
+                                <span t-esc="int(qty)"/>
+                            </td>
+
+                            <t t-if="count == counter1">
+                                <t t-if="counter == 1">
+                              <td class="ack-txt" style="font-size:0.7rem;width:28%; border-color: black white; padding-top:7%">
+                                I, the undersigned, have checked all items and accept delivery
+                                of listed goods in good condition
+                              </td>
+                              </t>
+                              <t t-else="">
+                              <td class="ack-txt" style="font-size:0.7rem;width:28%; border-color: white white; padding-top:7%">
+                                I, the undersigned, have checked all items and accept delivery
+                                of listed goods in good condition
+                              </td>
+                              </t>
+                              
+                              <t t-if="counter == 1">
+                                <td class="undersigned" style="width:24%;vertical-align:top;border-bottom: 1px solid black;padding-top:7%">
+                                  <p style="margin-top:0%">Name:</p>
+                                  <p>Mobile# </p>
+                                  <p>Signature :</p>
+                                </td>
+                              </t>
+
+                              <t t-else="">
+                                <td class="undersigned" style="width:24%;vertical-align:top;border-bottom: 1px solid white;padding-top:6%">
+                                  <p style="margin-top:0%">Name:</p>
+                                  <p>Mobile# </p>
+                                  <p>Signature :</p>
+                                </td>
+                              </t>
+                            </t>
+                            <t t-else="">
+                              <t t-if=" count==counter">
+                                <td colspan="2" style="border:1px solid black"/>
+                              </t>
+
+                              <t t-else="">
+                                <td colspan="2" style="border-bottom:1px solid white"/>
+                              </t>
+                            </t>
+                        </tr>
+                    </t>
+                </t>
+
+
+                <tr>
+                  <td colspan="3" style="text-align: center; border-color: black black black black;">
+                    Total Items:
+                  </td>
+                  <td colspan="4" style="text-align: center">
+
+                    <span t-esc="int(sum_row1)" style="margin-right:90%"/>
+                  </td>
+                </tr>
+              </table>
+            <div>
+              <ul style="width:100%">
+                <li>Standard Terms available on our website are applicable.</li>
+                <li>
+                  Special Instructions for Handling: Manual - handling / unloading /
+                  loading.
+                </li>
+                <li>Please inspect all items carefully at the time of delivery.</li>
+                <li>
+                  Please ensure the items are returned in same condition after
+                  completion of hire period.
+                </li>
+                <li>
+                  Any damage will be charged on actual basis - invoice for which
+                  will be raised after assessing the cost on actual restoration /
+                  replacement cost basis.
+                </li>
+                <li>
+                  It is the hirer's responsibility to keep the hired items and its
+                  effects in good condition during the hire period. In the event of
+                  any items being damaged or lost due to any cause, whatsoever, the
+                  hirer agrees to pay to us, the full value of such items in
+                  addition to the rental amount.
+                </li>
+                  
+                <li>
+                  All products supplied remain property of
+                   <t t-if="not o.company_id.is_logo_right_side and not o.company_id.is_tendril">
+                  Fern Interior Decoration LLC.
+                  </t>
+                   <t t-if=" o.company_id.is_tendril">
+                  Tendril Contracting LLC.
+                  </t>
+                   <t t-if="o.company_id.is_logo_right_side">
+                  Furnisure Asset Rentals LLC.
+                  </t>
+                </li>
+                
+                <li>
+                  All licenses, permits and/or access passes to the venue to be
+                  arranged by Client in advance.
+                </li>
+                <li>Power, Water and access be provided by Client.</li>
+                <li>
+                  In event of Rains, Sprinklers, Moisture, Fog, Hail, Storms or any
+                  other natural calamity, Client must provide protection to the
+                  hired assets at his own cost.Any damages caused due to any
+                  instance is liable to be charged for and be paid by the client.
+                </li>
+                 <t t-if="not o.company_id.is_logo_right_side">
+                <li>
+                  Fern staff and representatives are entitled to take pictures of
+                  supplies, furniture for our use in promotion, social media,
+                  catalogues, websites etc.
+                </li>
+                </t>
+                
+                 <t t-if="o.company_id.is_logo_right_side">
+                <li>
+                  Furnisure staff and representatives are entitled to take pictures of
+                  supplies, furniture for our use in promotion, social media,
+                  catalogues, websites etc.
+                </li>
+                </t>
+                 <t t-if="not o.company_id.is_logo_right_side">
+                <li>
+                  For any further assistance please contact your account manager
+                  <!--Clindo (Sales 02) +971 6024365/ clindo@fern.ae-->
+                  <span t-field="o.user_id.name"/>
+                  
+                  <span t-field="o.user_id.phone"/>
+                </li>
+                 </t>
+                 
+                    <t t-if=" o.company_id.is_logo_right_side">
+                <li>
+                  For any further assistance please contact your account manager
+                  <span t-field="o.user_id.name" style="padding-right:2px"/>
+                  
+                  <span t-field="o.user_id.phone" style="padding-right:2px"/>
+                  
+                   <span t-field="o.user_id.email"/>
+                </li>
+                 </t>
+              </ul>
+            </div>
+
+            </section>
+
+            <div style="border: 1px solid #dee2e6; border-radius: 6px; padding: 16px; margin-top: 20px; text-align: center; max-width: 350px; margin-left: auto; margin-right: 0;">
+    
+                <p style="margin-top: 0; margin-bottom: 10px; font-weight: bold; font-size: 14px; color: #495057;">
+                    Scan to Validate
+                </p>
+                
+                <div t-field="o.barcode_value"
+                    t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 300, 'height': 80, 'humanreadable': 0}"/>
+                    
+            </div>
+
+          </div>
+        </t>
+      </t>
+    </t>
+
+  </template>
+
+</odoo>

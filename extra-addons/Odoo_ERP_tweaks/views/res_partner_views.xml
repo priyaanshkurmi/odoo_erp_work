@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_tags_security_updated" model="ir.ui.view">
+        <field name="name">res.partner.form.tags.security.updated</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <sheet position="before">
+                <field name="user_is_admin" invisible="1"/>
+            </sheet>
+            
+            <field name="category_id" position="attributes">
+                <attribute name="readonly">not user_is_admin</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

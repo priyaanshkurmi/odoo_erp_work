@@ -1,0 +1,1040 @@
+<odoo>
+     <template id="fern_report">
+    <t t-foreach="docs" t-as="o">
+            <t t-call="web.html_container">
+                <t t-call="quotation_report.fern_external_layout">
+                    <div class="page">
+                        <style>
+                            /* * {
+                            -webkit-print-color-adjust: exact;
+                            } */
+                            #container {
+                            display: flex;
+                            justify-content: space-between;
+                            }
+    
+                            #c2 {
+                            text-align: right;
+                            font-size: 0.8rem;
+                            }
+    
+                            .f {
+                            font-size: 0.8rem;
+                            
+                            }
+    
+                            #c3 {
+                            float: right;
+                            }
+    
+                            hr {
+                            height: 2px;
+                            background-color: #000000;
+                            }
+    
+                            table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            }
+    
+                            th,
+                            td {
+                            border: 1px solid #000;
+                            padding: 0.5rem;
+                            text-align: left;
+                            }
+    
+                            .st {
+                            text-align: right;
+                            }
+    
+                            /* .mg {
+                            margin-right: 0%;
+                            padding-right: 0%;
+                            } */
+    
+                            .t2 tr {
+                            height: 15px;
+                            }
+    
+                            #wrapper_1 {
+                            /* float: left; */
+                            width: 60%;
+                            }
+    
+                            #wrapper_2 {
+                            float: right;
+                            width: 40%;
+                            margin-top:-100px;
+                            }
+    
+    
+                            #vertical-line {
+                            border-left: 1px solid #000;
+                            height: 100%;
+                            margin: 0 27.8rem;
+                            }
+    
+                            ul {
+                                margin: 0;
+                                padding-left: 2em; /* This controls the indentation for the bullets */
+                            }
+
+                            ul {
+                                font-size: 0.8rem;
+                                line-height: 120%;
+                                margin-bottom: 4px; /* Maintain spacing */
+                            }
+
+                            /* Simplified no-bullet class */
+                            .no-bullet {
+                                list-style-type: none;
+                                padding-left: 0;
+                            }
+
+                            .terms-header {
+                                font-weight: bold;
+                                margin-bottom: 0.5em;
+                            }
+    
+                            .di{
+                            font-size: 0.4rem
+                            }
+    
+                            .hh{
+                            font-size: 0.5rem;
+                            padding: 0%;
+                            margin: 0%;
+                            padding-left: 0.2rem;
+                            }
+    
+                            .pri {
+                            font-size: 7pt;
+                            }
+    
+                            .pp {
+                            font-size: 7pt;
+                            }
+    
+                            .di {
+                            font-size: 8pt;
+                            }
+    
+                            .hh {
+                            font-size: 8pt;
+                            }
+    
+                            /* .mk{
+                            font-size: 3pt;
+                            } */
+    
+    
+                            .u {
+                            width: 100%;
+                            font-size: 1.5rem;
+                            /* text-align: center; */
+                            border-bottom: 1px solid #000;
+                            line-height: 0.1em;
+                            margin: 10px 0 20px;
+                            }
+    
+                            .u span {
+                            background: #fff;
+                            margin-left: 3rem;
+                            padding: 0 20px 0 20px;
+                            }
+    
+                            table th, td {
+                            border: 1px solid black;
+                            }
+    
+                            @media print {
+                            table {
+                            border-color: #666; /* Dark gray border color for printing */
+                            }
+                            }
+                        </style>
+    
+    
+                        <div class="main" style="float: right;margin-top:-0.7%">
+
+                            <t t-if="not o.company_id.is_logo_right_side">
+                                <div class="f" style="width: 19rem;float:right;margin-left:10rem;margin-top:2rem">
+                                    <br/>   
+                                    
+                                    <div>
+                                        <t t-if="o.company_id.is_tendril">
+                                            <div style="float:left;padding-top:0.2rem">Project name:</div>
+                                        </t>
+                                        <t t-else="">
+                                            <div style="float:left;padding-top:0.2rem">Event Name:</div>
+                                        </t>
+                                        <div style="text-align:right;">
+                                            <span t-if="o.transaction_saved_under.name" t-field="o.transaction_saved_under.name"/>
+                                            <t t-else="">&amp;nbsp;</t>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <t t-if="o.company_id.is_tendril">
+                                            <div style="float: left;padding-top:0.2rem">Location: </div>
+                                        </t>
+                                        <t t-else="">
+                                            <div style="float: left;padding-top:0.2rem">Venue: </div>
+                                        </t>
+                                        <div style="text-align:right;">
+                                            <span t-if="o.partner_shipping_id.street" t-field="o.partner_shipping_id.street"/>
+                                            <t t-else="">&amp;nbsp;</t>
+                                        </div>
+                                    </div>
+                                    
+                                        <div>
+                                    <div style="float: left;padding-top:0.2rem">Delivery Date and Time:
+                                    </div>
+                                    <div style="text-align:right;">
+                                        <span t-field="o.start_time"/>
+                                    </div>
+                                    </div>
+                                    
+                                    <t t-if="not o.company_id.is_tendril">
+                                            <div>
+                                        <div style="float: left;padding-top:0.2rem">Event Date:</div>
+                                        <div style="text-align:right;">
+                                            <span t-field="o.event_date"/>
+        
+                                        </div>
+                                        </div>
+                                        
+                                            <div>
+                                        <div style="float: left;padding-top:0.2rem">Dismantle Date and Time:
+                                        </div>
+                                        <div style="text-align:right;">
+                                            <span t-field="o.end_time"/>
+                                        </div>
+                                        </div>
+                                    </t>
+                                    
+                                        <div>
+                                    <div style="float: left;margin-bottom:2.5rem;padding-top:0.2rem">Enquiry Reference:</div>
+                                    <div style="text-align:right;">
+                                        <span t-field="o.source_id.name"/>
+                                    </div>
+                                    </div>
+                                    
+                                    <br/>
+                                    <br/>
+                                    
+                                </div>
+                            </t>
+    
+                            <t t-if=" o.company_id.is_logo_right_side">
+                                <div class="f" style="width: 19rem;float:right;margin-left:10rem;margin-top:3rem">
+                                    <br/>
+                                    <div>
+                                        <t t-if="o.company_id.is_tendril">
+                                            <div style="float:left;padding-top:0.2rem">Project name:</div>
+                                        </t>
+                                        <t t-else="">
+                                            <div style="float:left;padding-top:0.2rem">Event Name:</div>
+                                        </t>
+                                        <div style="text-align:right;">
+                                            <span t-if="o.transaction_saved_under.name" t-field="o.transaction_saved_under.name"/>
+                                            <t t-else="">&amp;nbsp;</t>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>                                
+                                        <t t-if="o.company_id.is_tendril">
+                                            <div style="float: left;padding-top:0.2rem">Location: </div>
+                                        </t>
+                                        <t t-else="">
+                                            <div style="float: left;padding-top:0.2rem">Venue: </div>
+                                        </t>
+                                        <div style="text-align:right;">
+                                            <span t-if="o.partner_shipping_id.street" t-field="o.partner_shipping_id.street"/>
+                                            <t t-else="">&amp;nbsp;</t>
+                                        </div>
+                                    </div>
+                                    
+                                        <div>
+                                    <div style="float: left;padding-top:0.2rem">Delivery Date and Time:
+                                    </div>
+                                    <div style="text-align:right;">
+                                        <span t-field="o.start_time"/>
+                                    </div>
+                                    </div>
+                                    
+                                    <t t-if="not o.company_id.is_tendril">
+                                            <div>
+                                        <div style="float: left;padding-top:0.2rem">Event Date:</div>
+                                        <div style="text-align:right;">
+                                            <span t-field="o.event_date"/>
+        
+                                        </div>
+                                        </div>
+                                        
+                                            <div>
+                                        <div style="float: left;padding-top:0.2rem">Dismantle Date and Time:
+                                        </div>
+                                        <div style="text-align:right;">
+                                            <span t-field="o.end_time"/>
+                                        </div>
+                                        </div>
+                                    </t>
+                                    
+                                        <div>
+                                    <div style="float: left;margin-bottom:2.5rem;padding-top:0.2rem">Enquiry Reference:</div>
+                                    <div style="text-align:right;">
+                                        <span t-field="o.source_id.name"/>
+                                    </div>
+                                    </div>
+                                    <br/>
+                                    <br/>
+                                </div>
+                            </t>
+                        </div>
+    
+                        <section>
+                            <div id="container" style="padding-top: 1px;padding-bottom: 0%;display:inline">
+                                <br/>
+                                <br/>
+                                <div class="f" style="float:left">
+                                    <t t-if="not o.company_id.is_logo_right_side">
+                                        <address style="margin-top:1rem;width:100%"> Bill To: <br/>
+                                        <span style="font-size: 0.8rem;">
+                                                <b>
+                                                    <span t-field="o.partner_id.name"/>
+                                                </b>
+                                            </span>
+                                        <br/>
+                                        <span t-field="o.partner_id.street"/>
+                                        <br/>
+                                        <span t-field="o.partner_id.state_id"/>
+                                        <span t-field="o.partner_id.country_id"/>
+                                         <span t-field="o.partner_id.zip"/>
+                                        <br/> Phone: <span t-field="o.partner_id.phone"/>
+                                        <br/> Email: <span t-field="o.partner_id.email"/>
+                                        <br/>
+                                        <b>VAT # :</b>
+                                        <span t-field="o.partner_id.vat"/>
+                                        <br/>
+                                        </address>
+                                    </t>
+
+                                    <t t-if=" o.company_id.is_logo_right_side">
+                                        <!--  <address style="margin-top:2rem;width:50%; word-wrap: break-word; word-break: break-word;"> Bill To: <br/>-->
+                                        <!--  <address style="margin-top:2rem;width:50%"> Bill To: <br/>-->
+                                        <div style="width:19rem;float:left;margin-top:2rem;margin-bottom:30px;"> Bill To: <br/>
+                                            <span style="font-size: 0.8rem;">
+                                                <b>
+                                                    <span t-field="o.partner_id.name"/>
+                                                </b>
+                                            </span>
+                                            <br/>
+                                            <span t-field="o.partner_id.street"/>
+                                            <br/>
+                                            <span t-field="o.partner_id.state_id"/>
+                                            <span t-field="o.partner_id.country_id"/>
+                                            <span t-field="o.partner_id.zip"/>
+                                            <br/>
+                                            Phone:
+                                            <span t-field="o.partner_id.phone"/>
+                                            <br/>
+                                            Email:
+                                            <span t-field="o.partner_id.email"/>
+                                            <br/>
+                                            <b>VAT # :</b>
+                                            <span t-field="o.partner_id.vat"/>
+                                            <br/>
+                                        </div>
+                                        <!--                                        </address>-->
+                                    </t>
+                                    <br/>
+
+                                </div>
+                            </div>
+
+<!--                            <table style="font-size:0.8rem;position:relative;top:-25px;border:0;border-color:white">-->
+<!--                                <tr>-->
+<!--                                    <td style="float:left;height:57px;border-color:white">-->
+<!--                                        <p style="padding-bottom:0px;margin-bottom:0px;margin-left:-0.5rem">Ordered By: <span t-field="o.contact_person.name"/></p>-->
+<!--                                        <p style="padding-top:0px;margin-top:0px;margin-left:-0.5rem">Contact Number: <span t-field="o.contact_person.phone"/></p>-->
+<!--                      -->
+<!--                        </td>-->
+<!--                        -->
+<!--                          <td style="float:right;height:58px;border-color:white">-->
+<!--                    <p style="padding-bottom:0px;margin-bottom:0px;">Category: Rental</p>-->
+<!--                      <p style="padding-top:0px;margin-top:0px;">Currency: <span t-field="o.currency_id.name"/></p>-->
+<!--                      -->
+<!--                        </td>-->
+<!--                    </tr>-->
+<!--                </table>-->
+                            <div style="margin-top: 20px;">
+                                <table style="font-size:0.8rem;position:relative;top:-25px;border:1px solid transparent;border-collapse:collapse;">
+                                    <tr>
+                                        <td style="float:left;height:57px;border:1px solid transparent;">
+                                            <p style="padding-bottom:0px;margin-bottom:0px;margin-left:-0.5rem">Ordered
+                                                By:
+                                                <span t-field="o.contact_person.name"/>
+                                            </p>
+                                            <p style="padding-top:0px;margin-top:0px;margin-left:-0.5rem">Contact
+                                                Number:
+                                                <span t-field="o.contact_person.mobile"/>
+                                            </p>
+                                        </td>
+                                        <t t-if="o.company_id.is_tendril">
+                                            <td style="float:right;height:58px;border:1px solid transparent;">
+                                                <p style="padding-bottom:0px;margin-bottom:0px;">Category: Sale</p>
+                                                <p style="padding-top:0px;margin-top:0px;">Currency:
+                                                    <span t-field="o.currency_id.name"/>
+                                                </p>
+                                            </td>
+                                        </t> 
+                                        <t t-else="">                      
+                                            <td style="float:right;height:58px;border:1px solid transparent;">
+                                                <p style="padding-bottom:0px;margin-bottom:0px;">Category: 
+                                                    <span t-if="docs.is_rental_order">Rental</span>
+                                                    <span t-else="">Sales</span>
+                                                </p>
+                                                <p style="padding-top:0px;margin-top:0px;">Currency:
+                                                    <span t-field="o.currency_id.name"/>
+                                                </p>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </table>
+                            </div>
+
+
+                            <t t-if="o.order_line">
+                                <table style="margin: 0%;border:1px solid black;margin-top:-2%">
+                                    <thead>
+                                        <tr>
+                                            <th class="di hh">
+                                                <b>S #</b>
+                                            </th>
+                                            <th class="di">Product Image</th>
+                                            <th class="di" style="width: 33%">Description</th>
+                                            <th class="di" style="text-align: center;">Quantity</th>
+                                            <th class="st di" style="text-align: center;padding: 0%;margin: 0%;"> Unit Price </th>
+                                            <th class="st di">Discount</th>
+                                            <th class="st di" style="text-align: center;padding: 0%;margin: 0%;">Taxable
+                                                Amount</th>
+                                            <th class="st di">Tax</th>
+                                            <th class="st di mg mk" style="text-align: center;padding: 0%;margin: 0%;">Tax
+                                                Amount</th>
+                                            <th class="st di mg mk" style="text-align: center;padding: 0%;margin: 0%;">
+                                                Subtotal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="pp">
+                                        <t t-set="sum_row3" t-value="0.00"/>
+                                        <t t-set="serial_num" t-value="1"/>
+                                        <tr t-foreach="o.order_line" t-as="line">
+                                            <t t-if="not line.display_type">
+                                                <t t-if="not line.product_id.id in [o.carrier_id.product_id.id, o.company_id.sale_discount_product_id.id]">
+                                                    <t t-set="dis" t-value="line.price_unit*line.discount"/>
+                                                    <t t-set="dis1" t-value="dis/100"/>
+                                                    <t t-set="price" t-value="line.price_unit-dis1"/>
+                                                    <td>
+                                                        <span t-esc="serial_num"/>
+                                                    </td>
+                                                    <td style="text-align:center;">
+                                                        <img t-attf-src="data:image/*;base64,{{line.product_id.image_128}}"
+                                                             style="width: 60px; height: 60px;"/>
+                                                    </td>
+                                                    <td style="vertical-align: middle;">
+                                                        <p style="margin-top: -3.8%">
+                                                            <t t-out="line.product_id.default_code"/>
+                                                            <br/>
+                                                            <t t-out="line.product_id.name"/>
+                                                            <br/>
+                                                            <t t-out="line.product_id.description_sale"/>
+                                                        </p>
+                                                    </td>
+                                                    <td style="text-align:right;">
+                                                        <t t-set="qty" t-value="line.product_uom_qty"/>
+                                                        <span t-esc="int(qty)"/>
+                                                    </td>
+                                                    <td class="st" style="text-align:right;">
+                                                        <t t-if=" not line.discount == 0.00">
+                                                            <s>
+                                                                <span t-field="line.price_unit"
+                                                                      t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                            </s>
+                                                            <br/>
+                                                            <span t-esc="price"
+                                                                  t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span t-field="line.price_unit"
+                                                                  t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                        </t>
+                                                    </td>
+                                                    <td class="st" style="text-align:right">
+                                                        <span t-field="line.discount"/>
+                                                    </td>
+
+                                                    <td class="st" style="text-align:right">
+                                                        <span t-field="line.price_subtotal"
+                                                              t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                    </td>
+
+                                                    <td class="st" style="text-align:right">
+                                                        <span t-field="line.tax_id"/>
+                                                    </td>
+
+
+                                                    <td class="st mg" style="text-align:right">
+
+                                                        <span t-field="line.prorated_tax"
+                                                              t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                    </td>
+
+                                                    <td class="st" style="text-align:right">
+                                                        <span t-field="line.price_total"
+                                                              t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+
+                                                    </td>
+                                                    <t t-set="serial_num" t-value="serial_num+1"/>
+                                                </t>
+                                            </t>
+                                            <t t-elif="line.display_type == 'line_section'">
+                                                <td name="td_section_line" colspan="99">
+                                                    <span t-field="line.name"
+                                                          style="font-weight:bold;font-size:0.8rem"/>
+                                                </td>
+                                                <t t-set="current_section" t-value="line"/>
+                                                <t t-set="current_subtotal" t-value="0"/>
+                                            </t>
+                                            <t t-elif="line.display_type == 'line_note'">
+                                                <td name="td_note_line" colspan="99">
+                                                    <span t-field="line.name"
+                                                          style="font-weight:bold;font-size:0.8rem"/>
+                                                </td>
+                                            </t>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <table style="margin: 0%;" class="t2">
+                                <tbody class="pp">
+
+                                        <t t-foreach="o.order_line" t-as="line">
+                                        <!-- Check if the line is a delivery line -->
+                                        <t t-if="line.product_id.id == o.carrier_id.product_id.id and not line.display_type">
+                                            <tr>
+                                                <td class="st" style="width: 87%; padding: 0% 0.2rem 0% 0%; margin: 0%;">
+                                                    <b>Delivery Fee</b>
+                                                </td>
+                                                <td class="st" style="width: 13%; padding: 0.3%; margin: 0%;">
+                                                    <t t-out="line.price_subtotal" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                </td>
+                                            </tr>
+
+                                        </t>
+                                    </t>
+                                    <tr>
+                                        <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%;">
+                                            <b>Subtotal Taxable Amount</b>
+                                        </td>
+                                        <td class="st" style="width: 13%;padding: 0%;margin: 0%;">
+                                            <t-esc t-out="o.amount_untaxed + abs(o.discount_total)" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+
+                                    <t t-if="abs(o.discount_total) &gt; 0">
+                                        <tr>
+                                            <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%;">
+                                                <b>Discount</b>
+                                            </td>
+                                            <td class="st" style="width: 13%;padding: 0%;margin: 0%;">
+                                                <span t-field="o.discount_total"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+
+                                        <tr>
+                                            <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%">
+                                                <b>VAT</b>
+                                            </td>
+                                            <td class="st" style="width: 13%;padding: 0%;margin: 0%">
+                                                <span t-field="o.amount_tax" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                    <!-- </t> -->
+                                    <tr>
+                                        <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%;">
+                                            <b>NET TOTAL PAYABLE</b>
+                                        </td>
+                                        <td class="st" style="width: 13%;padding: 0%;margin: 0%;">
+                                            <span t-field="o.amount_total" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%">
+                                            <b>Advanced Paid</b>
+                                        </td>
+                                        <td class="st" style="width: 13%;padding: 0.3%;margin: 0%">
+                                            <span t-field="o.total_deposit_security_amount" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="st" style="width: 87%;padding: 0% 0.2rem 0% 0%;margin: 0%">
+                                            <b>Balance Due</b>
+                                        </td>
+                                        <td class="st" style="width: 13%;padding: 0.3%;margin: 0%">
+                                            <span t-field="o.amount_total" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+
+                        <section>
+                            <div id="container">
+                                <div id="wrapper_1" style="font-size: 0.7rem;float:left;">
+                                    <br/>
+                                    <p style="width:75%">
+                                        <b>Total Amount (in words):</b> <span t-out="o.currency_id.amount_to_text(o.amount_total)"/>
+    
+                                    </p>
+                                    <p style="margin-bottom:0%;padding-bottom:0%">
+                                        <b>Bank Details</b>
+                                    </p>
+
+                                        <div style="float: left;width: 70%;">
+                                            <div style="float: left;width:30%">Bank Name:</div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.bank_name"/>
+                                            <br/>
+                                            <div style="float: left;width:30%">Account Name:
+                                            </div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.account_name"/>
+    
+                                            <br/>
+    
+                                            <div style="float: left;width:30%">Account Number:
+                                            </div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.account_number"/>
+    
+                                            <br/>
+    
+                                            <div style="float: left;width:30%">Currency:
+                                            </div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.currency"/>
+    
+                                            <br/>
+    
+                                            <div style="float: left;width:30%">Swift Code:
+                                            </div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.swift_code"/>
+    
+                                            <br/>
+    
+                                            <div style="float: left;width:30%">IBAN Number:
+                                            </div>
+                                            <div style="float: right;width:70%" t-field="o.company_id.iban_number">
+                                            </div>
+                                            <br/>
+                                        </div>
+                                </div>
+                                <div id="vertical-line" style="height:9rem;margin-top: 1.5rem;"/>
+                                <div id="wrapper_2" style="font-size: 0.8rem;">
+                                    <table style="border-color:white">
+                                        <tr>
+                                            <t t-set="sum_row4" t-value="o.amount_total+350"/>
+                                            <td style="border: none;text-align: center;">
+                                                <b> VAT%</b>
+                                            </td>
+                                            <td style="border: none;text-align: center;">
+                                                <b> Assessable Value</b>
+                                            </td>
+                                            <td style="border: none;text-align: center;">
+                                                <b> VAT Amount</b>
+                                            </td>
+                                        </tr>
+                                        <tr t-foreach="o.order_line" t-as="line">
+                                            <t t-if="line_index == 0">
+                                                <td style="border: none;text-align: center;">
+                                                    <span t-esc="line.tax_id.name or '0%'"/>
+                                                </td>
+                                                <td style="border: none;text-align: center;">
+                                                    <span t-field="o.amount_untaxed" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                </td>
+                                                <td style="border: none;text-align: center;">
+                                                    <span t-field="o.amount_tax" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                                </td>
+                                            </t>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </section>
+                        <br/>
+    
+                        <t t-if="not o.company_id.is_logo_right_side">
+                            <section class="ap" style="font-size: 0.6rem;margin-top: 6%;padding: 0%;margin-bottom:0%">
+                                <ul style="text-align:left;margin-top:2%;">
+                                     <li class="no-bullet terms-header">Terms and Conditions:</li>
+                                    <li class="no-bullet">Detailed Terms available on our website are applicable. Summarized as below:</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    Bank or any transfer/payment charges on client's account.</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    All Credit/Debit Card transactions are subject to a 3.25%
+                                        processing
+                                        fee.</li>
+                                    <t t-if="not o.company_id.is_tendril">
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    For any further assistance please contact your account manager
+                                       <span t-field="o.user_id.name"/>,
+                                       <t t-if="o.user_id.mobile"><span t-field="o.user_id.mobile"/> or </t>
+                                       <span t-field="o.user_id.email"/>
+                                    </li>
+                                        </t>
+                                         <t t-if="o.company_id.is_tendril">
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    For any further assistance please contact your account manager
+                                       <!--<span t-field="o.user_id.name"/>,
+                                       <t t-if="o.user_id.mobile"><span t-field="o.user_id.mobile"/> or </t>-->
+                                       <span t-field="o.user_id.email"/>
+                                    </li>
+                                    </t>
+                                   
+                                   <t t-if="not o.company_id.is_tendril">
+                                        <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                        Payment Terms: 
+                                            <t t-if="o.payment_term_id">
+                                                <span t-field="o.payment_term_id"/>
+                                            </t>
+                                            <t t-if="not o.payment_term_id">
+                                                100% in advance upon confirmation
+                                            </t>
+                                        </li>
+                                    </t>
+                                    <t t-if="o.company_id.is_tendril">
+                                        <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                        Payment Terms: 
+                                            <t t-if="o.payment_term_id">
+                                                <span t-field="o.payment_term_id"/>
+                                            </t>
+                                            <t t-if="not o.payment_term_id">
+                                                100% in advance upon confirmation
+                                            </t>
+                                            or as agreed.
+                                        </li>
+                                    </t>
+                                    
+                                    <t t-if="not o.company_id.is_tendril">
+                                        <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                        Quote validity: 7 days subject to availability and 100%
+                                            payment. Quote
+                                            is valid only for the quantity,
+                                            duration, location, purpose and date(s) of event.
+                                        </li>
+                                    </t>
+                                    <t t-if="o.company_id.is_tendril">
+                                        <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                        Quote validity: 7 days 
+                                        </li>
+                                    </t>
+                                    <t t-if="not o.company_id.is_tendril">
+                                        <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                        Mail your confirmation/LPO to accounts@fern.ae with payment
+                                        details to
+                                        ensure booking.</li>
+                                    </t>
+                                    <t t-if="o.company_id.is_tendril">
+                                        <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                        Mail your confirmation/LPO to accounts@tendril.ae with payment
+                                        details.</li>
+                                    </t>
+                                    <img t-att-src="'/fern_events/static/src/img/si.png'" style="float: right; margin-right: 2rem;margin-top:-10px"/>
+                                   
+                                </ul>
+                            </section>
+                            <section>
+    
+                                <ul style="margin-top:0%">
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    All products supplied remain property of <span t-field="o.company_id.name"></span> till fully paid.</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    Damage, missing or lost items will be charged for at our
+                                        current
+                                        replacement rates.</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    All licenses, permits and/or access passes to the venue
+                                        to be
+                                        arranged
+                                        by Client in advance.</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    Power, Water and access be provided by Client.</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    By confirming the booking, you accept our terms and
+                                        conditions,
+                                        available on
+                                        website, <span t-field="o.company_id.website"/> and onrequest, which will prevail
+                                        in all
+                                        cases.</li>
+                                    <t t-if="not o.company_id.is_tendril">
+                                        <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                        Cancellation Policy: 25% of if cancelled 7 Days before
+                                            the
+                                            delivery, 50%
+                                            charged 72 hours before the
+                                            delivery. Thereafter 100% is chargeable.</li>
+                                    </t>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    Images in quote are for demo purpose and may not be
+                                        exact but
+                                        close
+                                        match to the product.</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    Computer generated document, needs no signature</li>
+                                    <li style="list-style-type: none;color:white"> k </li>
+                                </ul>
+                            </section>
+    
+                        </t>
+    
+                        <t t-if=" o.company_id.is_logo_right_side">
+                            <section class="ap" style="font-size: 0.6rem;margin-top: 6%;padding: 0%;margin-bottom:0%">
+                                <div style="text-align:left;margin-top:2%;margin-bottom:0%;padding-bottom:0%;">
+    
+    
+                                    <div style="position:relative;margin-bottom:2rem;padding-bottom:1rem;">
+                                        <img t-att-src="'/quotation_report/static/src/img/seal.jpeg'" style="height:150px;width:200px;float:right;margin-top:-1rem;"/>
+                                        <ul style="margin-right: 220px;">
+                                             <li class="no-bullet terms-header">Terms and Conditions:</li>
+                                            <li class="no-bullet">Detailed Terms available
+                                                on
+                                                our
+                                                website
+                                                are applicable. Summarized as
+                                                below:</li>
+                                            <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                            Bank or any transfer/payment charges on client's
+                                                account.</li>
+                                            <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                            All Credit/Debit Card transactions are subject to a
+                                                3.25%
+                                                processing
+                                                fee.</li>
+                                            <t t-if="not o.company_id.is_tendril">
+                                                <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                                    For any further assistance please contact your account manager
+                                                    <span t-field="o.user_id.name"/>,
+                                                    <t t-if="o.user_id.mobile"><span t-field="o.user_id.mobile"/> or </t>
+                                                    <span t-field="o.user_id.email"/>
+                                                </li>
+                                            </t>
+                                            <t t-if="o.company_id.is_tendril">
+                                                <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                                    For any further assistance please contact your account manager
+                                                    <!--<span t-field="o.user_id.name"/>,
+                                                    <t t-if="o.user_id.mobile"><span t-field="o.user_id.mobile"/> or </t>-->
+                                                    <span t-field="o.user_id.email"/>
+                                                </li>
+                                            </t>
+    
+                                           
+                                            <t t-if="not o.company_id.is_tendril">
+                                                <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                                Payment Terms: 
+                                                    <t t-if="o.payment_term_id">
+                                                        <span t-field="o.payment_term_id"/>
+                                                    </t>
+                                                    <t t-if="not o.payment_term_id">
+                                                        100% in advance upon confirmation
+                                                    </t>
+                                                </li>
+                                            </t>
+                                            <t t-if="o.company_id.is_tendril">
+                                                <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                                Payment Terms: 
+                                                    <t t-if="o.payment_term_id">
+                                                        <span t-field="o.payment_term_id"/>
+                                                    </t>
+                                                    <t t-if="not o.payment_term_id">
+                                                        100% in advance upon confirmation
+                                                    </t>
+                                                    or as agreed.
+                                                </li>
+                                            </t>
+                                            <t t-if="not o.company_id.is_tendril">
+                                                <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                                Quote validity: 7 days subject to availability and 100%
+                                                    payment. Quote
+                                                    is valid only for the quantity,
+                                                    duration, location, purpose and date(s) of event.
+                                                </li>
+                                            </t>
+                                            <t t-if="o.company_id.is_tendril">
+                                                <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                                Quote validity: 7 days 
+                                                </li>
+                                            </t>
+                                            <t t-if="not o.company_id.is_tendril">
+                                                <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                                Mail your confirmation/LPO to accounts@fern.ae with payment
+                                                details to
+                                                ensure booking.</li>
+                                            </t>
+                                            <t t-if="o.company_id.is_tendril">
+                                                <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                                Mail your confirmation/LPO to accounts@tendril.ae with payment
+                                                details.</li>
+                                            </t>
+                                        </ul>
+    
+                                    </div>
+    
+                                </div>
+                            </section>
+    
+                            <section>
+    
+                                <ul style="margin-top:0%">
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    All products supplied remain property of <span t-field="o.company_id.name"></span> till fully paid.</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    Damage, missing or lost items will be charged for at our
+                                        current
+                                        replacement rates.</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    All licenses, permits and/or access passes to the venue
+                                        to be
+                                        arranged
+                                        by Client in advance.</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    Power, Water and access be provided by Client.</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    By confirming the booking, you accept our terms and
+                                        conditions,
+                                        available on
+                                        website, <span t-field="o.company_id.website"/> and onrequest, which will prevail
+                                        in all
+                                        cases.</li>
+                                    <t t-if="not o.company_id.is_tendril">
+                                        <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                        Cancellation Policy: 25% of if cancelled 7 Days before
+                                            the
+                                            delivery, 50%
+                                            charged 72 hours before the
+                                            delivery. Thereafter 100% is chargeable.</li>
+                                    </t>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    Images in quote are for demo purpose and may not be
+                                        exact but
+                                        close
+                                        match to the product.</li>
+                                    <li style="margin-bottom:4px; text-indent:0; padding-left:0;">
+                                    Computer generated document, needs no signature</li>
+                                    <li style="list-style-type: none;color:white"> k </li>
+                                </ul>
+                            </section>
+    
+    
+                        </t>
+    
+                        <section style="margin-top:-1%;">
+                            <table>
+                                <tbody class="pp">
+                                    <tr>
+                                        <td style="width: 75%;font-size:0.7rem"> Clients Acceptance:
+                                            Please Sign and Stamp this quote and mail it back to us on <t t-if="not o.company_id.is_logo_right_side and not o.company_id.is_tendril">
+                                            accounts@fern.ae.
+                                            </t>
+                                                <t t-if=" o.company_id.is_logo_right_side">
+                                            accounts@furnisure.me
+                                            </t>
+                                            <t t-if=" o.company_id.is_tendril">
+                                            accounts@tendril.ae
+                                            </t>
+                                            <br/> I / We
+                                            confirm that the payment will be made via: <br/>
+                                        <br/>
+                                        <table style="border:none;width:30%;margin-top:-1%;border-color:white">
+                                                <tr>
+                                                    <td style="margin:0px;padding:5px; border:none;vertical-align:center;">
+                                                        <t t-if="not o.company_id.is_logo_right_side">
+                                                            <div style="width: 0.5rem; height: 0.5rem; border: 1px solid rgb(47,128,0);padding: 0.8rem;"/>
+                                                        </t>
+    
+                                                        <t t-if=" o.company_id.is_logo_right_side">
+                                                            <div style="width: 0.5rem; height: 0.5rem; border: 1px solid #DEBDDB;padding: 0.8rem;"/>
+                                                        </t>
+                                                    </td>
+                                                    <td style="font-size:11px;margin:0px;padding:0px;border:none;vertical-align:top;padding-top:12px">Bank
+                                            Transfer/Deposit</td>
+                                                </tr>
+    
+    
+                                                <tr>
+                                                    <td style="margin:0px;padding:5px; border:none;vertical-align:center;">
+                                                        <t t-if="not o.company_id.is_logo_right_side">
+                                                            <div style="width: 0.5rem; height: 0.5rem; border: 1px solid rgb(47,128,0);padding: 0.8rem;"/>
+                                                        </t>
+    
+                                                        <t t-if=" o.company_id.is_logo_right_side">
+                                                            <div style="width: 0.5rem; height: 0.5rem; border: 1px solid #DEBDDB;padding: 0.8rem;"/>
+                                                        </t>
+                                                    </td>
+                                                    <td style="font-size:11px;margin:0px;padding:0px;border:none;vertical-align:top;padding-top:12px">Credit
+                                            Card Link</td>
+                                                </tr>
+    
+    
+                                                <tr>
+                                                    <td style="margin:0px;padding:5px; border:none;vertical-align:center;">
+                                                        <t t-if="not o.company_id.is_logo_right_side">
+                                                            <div style="width: 0.5rem; height: 0.5rem; border: 1px solid rgb(47,128,0);padding: 0.8rem;"/>
+                                                        </t>
+    
+                                                        <t t-if=" o.company_id.is_logo_right_side">
+                                                            <div style="width: 0.5rem; height: 0.5rem; border: 1px solid #DEBDDB;padding: 0.8rem;"/>
+                                                        </t>
+                                                    </td>
+                                                    <td style="font-size:11px;margin:0px;padding:0px;border:none;vertical-align:top;padding-top:12px">
+                                            Cheque</td>
+                                                </tr>
+    
+    
+                                            </table>
+                                            I/We accept the Terms and Conditions, as specified on
+                                            website are understood and acceptable to us </td>
+                                        <td style="width: 25%;margin: 0%;padding: 0%;">
+                                            <div style="height: 2.6rem;">
+                                                <p style="padding-left: 0.5rem;">
+                                                    <span style="border-bottom: 1px solid black;">
+                                                        Approved
+                                                        By:</span>
+                                                </p>
+                                                <p style="padding-left: 0.5rem;">
+                                                    <span style="border-bottom: 1px solid black;">
+                                                        Name:</span>
+                                                </p>
+                                            </div>
+    
+                                            <p class="u" style="margin: 0%;padding: 0%;margin-bottom: 0.5rem;margin-top: 0.5rem;"/>
+                                            <div style="height: 3rem;">
+                                                <span style="border-bottom: 1px solid black;margin-left: 0.5rem;padding-top: 0%;margin-top: 0%;">
+                                                    Designation:</span>
+                                            </div>
+                                            <p class="u" style="margin: 0%;padding: 0%;margin-bottom: 0.5rem;"/>
+                                            <span style="margin-left: 0.5rem;">(Signature With
+                                                Stamp)</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
+
+

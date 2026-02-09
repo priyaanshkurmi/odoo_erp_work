@@ -1,0 +1,23 @@
+/*
+  This CSS targets the list view renderer inside any element
+  that has our custom 'scrollable_order_lines' class.
+*/
+.scrollable_order_lines .o_list_renderer {
+    max-height: 220px; /* You can adjust this height */
+    overflow-y: auto;
+}
+
+/* Rule 2 (New): Adjusts the size of the product image in the list view */
+.o_list_view .o_field_widget[name='product_image_small'] img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain; /* Prevents the image from stretching */
+}
+
+/*
+ Hides the "Tour" or "Guided Help" balloon-like pointers
+ that appear on the screen.
+
+.o_tour_pointer {
+    display: none !important;
+}*/

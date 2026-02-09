@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="fern_external_layout_invoice">        
+            <div class="header" style="font-size: 12px;">            
+                <div class="raw">
+                    <div class="image" style=" float: left;display:inline">
+                        <div class="wrap">
+                            <img class="img" src="/invoice_report/static/src/img/picking.png"/>
+                
+                        </div>
+                    </div>
+                    <div style="float:right">
+                
+                        <p style="font-weight: bold;font-size: 13.5px; font-family: Serif;margin-left: 82px;  margin-bottom: 0px; text-align:right;">Fern Interior Decoration LLC</p>
+                
+                        <p style=" font-size: 12px;  margin-top: 0px; font-family: Liberation Serif;  margin-left: 48px; margin-bottom: 0px;">31st Street Al Quoz Industrial Area 4 Dubai United Arab</p>
+                
+                        <p style=" font-size: 12px; margin-top: 0px;  font-family: Serif; margin-left: 248px; margin-bottom: 0px;">Emirates, 390902</p>
+                
+                        <p style="font-size: 12px; margin-top: 0px;  font-family: Liberation Serif;   margin-left: 190px; margin-bottom: 0px;"><b>TRN # </b>: 1003 0479 8000 003</p>
+                
+                        <p style="font-size: 12px; margin-top: 0px;  font-family: Liberation Serif; margin-left: 215px;  margin-bottom: 0px;">Phone: +971 4 388 0088</p>
+                
+                        <p style="font-size: 12px; margin-top: 0px; font-family: Liberation Serif; margin-left: 272px;">info@fern.ae</p>
+                    </div>
+                </div>
+            </div>
+
+            <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout"  t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <t t-raw="0"/>
+            </div>
+
+            <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+                <div style="text-align:left;display:inline">
+                    Page <span class="page"/> of <span class="topage"/>
+                    </div>
+                
+                    <div style="display:inline;margin-left:300px">
+                    <span style="text-align:center">Tax Invoice</span>
+                    </div>
+                
+                    <div style="float:right;display:inline">
+                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                </div>
+            </div>
+        </template>
+        
+        <template id="fern_external_layout_inv">
+            <t t-if="not o" t-set="o" t-value="doc"/>
+            
+            <t t-if="not company">
+                <!-- Multicompany -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+            <t t-call="invoice_report.fern_external_layout_invoice">
+            <t t-raw="0"/></t>
+        </template>
+    
+    </data>
+</odoo>    

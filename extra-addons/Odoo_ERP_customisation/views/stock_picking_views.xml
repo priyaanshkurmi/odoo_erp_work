@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="fern_stock_picking_view_form_rental_sale" model="ir.ui.view">
+        <field name="name">fern.stock.picking.inherit.rental</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_cancel']" position="after">
+                <button string="Print Delivery Report" type="object" name="action_print_delivery_report"
+                class="oe_highlight" invisible="is_delivery != True"/>
+                <button string="Print Packing List" type="object" name="action_print_packing_report"
+                class="oe_highlight" invisible="is_packing != False"/>
+                <field name="is_packing" 
+                invisible="1"
+                />
+                <field name="is_delivery" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                
+                <field name="total_rental_days" />
+                <field name="buffer_time" />
+                <field name="fleet_vehicle_id" widget="many2many_tags"/>
+                <field name="driver_id" widget="many2many_tags"/>
+                <field name="helper" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

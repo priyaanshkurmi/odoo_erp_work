@@ -1,0 +1,12 @@
+<odoo>
+
+ <record id="action_quotation_report" model="ir.actions.report">
+   <field name="name">Quotation Report</field>
+   <field name="model">sale.order</field>
+   <field name="report_type">qweb-pdf</field>
+   <field name="report_name">quotation_report.fern_report</field>
+   <field name="report_file">quotation_report.quotation_report</field>
+   <field name="binding_type">report</field>
+   <field name="binding_model_id" ref="model_sale_order"/>
+</record>
+</odoo>

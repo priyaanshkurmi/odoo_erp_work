@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="fern_account_move_form_inherit" model="ir.ui.view">
+        <field name="name">fern.account.move.form.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tax_totals']" position="after">
+                <field name="discount_total" />
+            </xpath>
+            <xpath expr="//field[@name='state']" position="before">
+                <button string="Print" type="object" name="action_print_invoice_report"
+                class="oe_highlight"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

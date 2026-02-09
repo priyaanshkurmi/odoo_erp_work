@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="amount_sale_order_view_form_inherit" model="ir.ui.view">
+        <field name="name">amount.sale.order</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+              <field name="amount_in_words" invisible="1"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_company_form_inherit" model="ir.ui.view">
+        <field name="name">res.company.form.inherit</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="is_logo_right_side"/>
+                <field name="is_tendril"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Bank Details">
+                    <group>
+                        <group>
+                            <field name="bank_name"/>
+                            <field name="account_name"/>
+                            <field name="account_number"/>
+                        </group>
+                        <group>
+                            <field name="currency"/>
+                            <field name="swift_code"/>
+                            <field name="iban_number"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

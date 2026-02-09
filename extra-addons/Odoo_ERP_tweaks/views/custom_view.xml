@@ -1,0 +1,20 @@
+<odoo>
+    <record id="view_order_form_inherit_source_id" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.source_id</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Remove the existing source_id field -->
+            <xpath expr="//field[@name='source_id']" position="replace"/>
+
+            <!-- Insert source_id explicitly in a known group -->
+            <xpath expr="//sheet/group[1]" position="inside">
+                <group>
+                    <field name="source_id"/>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

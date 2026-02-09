@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2016-Present Webkul Software Pvt. Ltd. (<https://webkul.com/>) -->
+<!-- See LICENSE file for full copyright and licensing details. -->
+<!-- License URL : https://store.webkul.com/license.html/ -->
+
+<odoo>
+    <!-- <record id="view_sale_order_line_wizard_form_inherit" model="ir.ui.view">
+        <field name="name">sale.order.discount.wizard.form.inherit</field>
+        <field name="model">sale.order.discount</field>
+        <field name="inherit_id" ref="sale.sale_order_line_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='discount_type']" position="replace">
+                <field name="discount_type" selection="[('sol_discount', 'On All Order Lines'), ('so_discount', 'Global Discount')]"/>
+            </xpath>
+        </field>
+    </record> -->
+
+    <!-- Menu -->
+    <record id="discount_approval_sale_order_action" model="ir.actions.act_window">
+        <field name="name">Sales Orders</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="binding_view_types">form</field>
+        <field name="domain">[('state','=', 'waiting')]</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="rental_sales_submenu_4" name="Discount Approvals" parent="odoo_sale_rental.rental_sales_menu_1" action="discount_approval_sale_order_action" sequence="20" groups="sales_team.group_sale_manager"/>
+
+    <!-- Stock Approval -->
+    <record id="stock_approval_sale_order_action" model="ir.actions.act_window">
+        <field name="name">Sales Orders</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="binding_view_types">form</field>
+        <field name="domain">[('state','=', 'stock_waiting')]</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="rental_sales_submenu_5" name="Stock Approvals" parent="odoo_sale_rental.rental_sales_menu_1" action="stock_approval_sale_order_action" sequence="25" groups="sales_team.group_sale_manager"/>
+</odoo>

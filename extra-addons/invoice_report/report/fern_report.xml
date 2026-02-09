@@ -1,0 +1,24 @@
+
+<odoo>
+
+<record id="action_invoice_report" model="ir.actions.report">
+   <field name="name">Invoice Report</field>
+   <field name="model">account.move</field>
+   <field name="report_type">qweb-pdf</field>
+   <field name="report_name">invoice_report.report_fern2</field>
+   <field name="report_file">invoice_report.invoice_report</field>
+   <field name="binding_type">report</field>
+   <field name="binding_model_id" ref="model_account_move"/>
+</record>
+
+ <!-- <report 
+            id="invoice_report"
+            model="account.move"
+            string="Invoices"
+            report_type="qweb-pdf"
+            name="invoice_report.report_fern2"
+            attachment_use="False"
+            file="invoice_report.invoice_report"
+        /> -->
+
+   </odoo>

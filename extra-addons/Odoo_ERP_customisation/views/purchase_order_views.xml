@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="fern_purchase_order_form_inherit" model="ir.ui.view">
+        <field name="name">fern.purchase.order.form.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="widget">res_partner_many2one</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_ref']" position="before">
+                <field name="is_cross_hire" invisible="1"/>
+                <field name="start_time" widget="daterange" options="{'end_date_field': 'end_time'}" string="Event Start End Date"/>
+                <field name="end_time" invisible="1" required="is_cross_hire == True"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
