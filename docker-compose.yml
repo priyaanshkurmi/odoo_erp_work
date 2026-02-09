@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+
+  odoo:
+    image: odoo:17.0
+    container_name: odoo_erp
+    env_file: .env
+    restart: always
+
+    depends_on:
+      - postgres
+
+    ports:
+      - "127.0.0.1:8069:8069"
+      - "127.0.0.1:8072:8072"
+
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./config:/etc/odoo
+      - ./extra-addons:/mnt/extra-addons
+
+    command: ["odoo"]
+
+
+  postgres:
+    image: postgres:15
+    container_name: odoo_erp_db
+    env_file: .env
+    restart: always
+
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+
+volumes:
+  odoo-data:
+  postgres-data:
